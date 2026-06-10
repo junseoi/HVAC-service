@@ -1,0 +1,115 @@
+=== BAS2Brick 온톨로지 요약 (Brick Schema) ===
+총 90개 노드
+
+[1F] - Floor (1층)
+  hasPart: 1F-RM1, 1F-RM2, 1F-RM3
+
+[1F-RM1] - HVAC_Zone (1층 RM1)
+
+[1F-RM2] - HVAC_Zone (1층 RM2)
+
+[1F-RM3] - HVAC_Zone (1층 RM3)
+
+[AHU] - Air_Handling_Unit (AHU Air_Handling_Unit)
+  hasPart: AHU-01
+
+[AHU-01] - Air_Handling_Unit (1층 Air_Handling_Unit)
+  hasLocation: 1F
+  feeds: 1F, VAV-01, VAV-02, VAV-03, VAV-04, VAV-05, VAV-06
+  hasPoint: 1F-AHU-01-EADMP(1층 공조기01 배기댐퍼개도), 1F-AHU-01-EAV(1층 공조기01 배기풍속), 1F-AHU-01-MARH(1층 공조기01 혼합공기습도), 1F-AHU-01-MAT(1층 공조기01 혼합공기온도), 1F-AHU-01-OACO2(1층 공조기01 외기CO2농도), 1F-AHU-01-OADMP(1층 공조기01 외기댐퍼개도), 1F-AHU-01-OARH(1층 공조기01 외기습도), 1F-AHU-01-OAT(1층 공조기01 외기온도), 1F-AHU-01-RACO2(1층 공조기01 환기CO2농도), 1F-AHU-01-RADMP(1층 공조기01 환기댐퍼개도), 1F-AHU-01-RARH(1층 공조기01 환기습도), 1F-AHU-01-RAT(1층 공조기01 환기온도), 1F-AHU-01-SACO2(1층 공조기01 급기CO2농도), 1F-AHU-01-SARH(1층 공조기01 급기습도), 1F-AHU-01-SASP(1층 공조기01 급기정압), 1F-AHU-01-SASPSP(1층 공조기01 급기정압설정), 1F-AHU-01-SAT(1층 공조기01 급기온도), 1F-AHU-01-SATSP(1층 공조기01 급기온도설정), 1F-AHU-01-SAV(1층 공조기01 급기풍속), 1F-AHU-01-SFDP(1층 공조기01 급기팬차압), 1F-AHU-01-SFPWR(1층 공조기01 급기팬전력), 1F-AHU-01-VLV(1층 공조기01 수밸브개도), 1F-AHU-01-WDPS(1층 공조기01 공급환수수차압)
+
+[CH] - Chiller (CH Chiller)
+  hasPart: CH-01
+
+[CH-01] - Chiller (CH 1호기 Chiller)
+  feeds: CHWP-01, CHWP-02
+  hasPoint: CH-01-CDIT(냉동기01 응축기입구온도), CH-01-CDOT(냉동기01 응축기출구온도), CH-01-COP(냉동기01 성능계수), CH-01-EVIT(냉동기01 증발기입구온도), CH-01-EVOT(냉동기01 증발기출구온도), CH-01-PWR(냉동기01 전력)
+
+[CHWP] - Chilled_Water_Pump (CHWP Chilled_Water_Pump)
+  hasPart: CHWP-01, CHWP-02
+
+[CHWP-01] - Chilled_Water_Pump (CHWP 1호기 Chilled_Water_Pump)
+  feeds: AHU-01
+  hasPoint: CHWP-01-DP(냉수펌프01 차압), CHWP-01-DPSP(냉수펌프01 차압설정), CHWP-01-FLOW(냉수펌프01 유량), CHWP-01-FRQ(냉수펌프01 주파수), CHWP-01-PWR(냉수펌프01 전력)
+
+[CHWP-02] - Chilled_Water_Pump (CHWP 2호기 Chilled_Water_Pump)
+  feeds: AHU-01
+  hasPoint: CHWP-02-PWR(냉수펌프02 전력)
+
+[CT] - Cooling_Tower (CT Cooling_Tower)
+  hasPart: CT-01
+
+[CT-01] - Cooling_Tower (CT 1호기 Cooling_Tower)
+  feeds: CWP-01, CWP-02
+  hasPoint: CT-01-FANFRQ(냉각탑01 팬주파수), CT-01-FANPWR(냉각탑01 팬전력), CT-01-OTSP(냉각탑01 출구온도설정)
+
+[CWP] - Condenser_Water_Pump (CWP Condenser_Water_Pump)
+  hasPart: CWP-01, CWP-02
+
+[CWP-01] - Condenser_Water_Pump (CWP 1호기 Condenser_Water_Pump)
+  feeds: CH-01
+  hasPoint: CWP-01-DP(냉각수펌프01 차압), CWP-01-DPSP(냉각수펌프01 차압설정), CWP-01-FLOW(냉각수펌프01 유량), CWP-01-FRQ(냉각수펌프01 주파수), CWP-01-PWR(냉각수펌프01 전력), CWP-01-RTSP(냉각수펌프01 환수온도설정)
+
+[CWP-02] - Condenser_Water_Pump (CWP 2호기 Condenser_Water_Pump)
+  feeds: CH-01
+  hasPoint: CWP-02-FRQ(냉각수펌프02 주파수), CWP-02-PWR(냉각수펌프02 전력)
+
+[VAV] - Variable_Air_Volume_Box (VAV Variable_Air_Volume_Box)
+  hasPart: VAV-01, VAV-02, VAV-03, VAV-04, VAV-05, VAV-06
+
+[VAV-01] - Variable_Air_Volume_Box (1층 RM1 Variable_Air_Volume_Box)
+  hasLocation: 1F
+  feeds: 1F-RM1
+  hasPoint: 1F-RM1-VAV-01-DMP(1층 실1 VAV01 댐퍼개도), 1F-RM1-VAV-01-SADP(1층 실1 VAV01 급기차압), 1F-RM1-VAV-01-SAF(1층 실1 VAV01 급기풍량)
+
+[VAV-02] - Variable_Air_Volume_Box (1층 RM1 Variable_Air_Volume_Box)
+  hasLocation: 1F
+  feeds: 1F-RM1
+  hasPoint: 1F-RM1-VAV-02-DMP(1층 실1 VAV02 댐퍼개도), 1F-RM1-VAV-02-SADP(1층 실1 VAV02 급기차압), 1F-RM1-VAV-02-SAF(1층 실1 VAV02 급기풍량)
+
+[VAV-03] - Variable_Air_Volume_Box (1층 RM2 Variable_Air_Volume_Box)
+  hasLocation: 1F
+  feeds: 1F-RM2
+  hasPoint: 1F-RM-VAV-03-SADP(1층 실2 VAV03 급기차압), 1F-RM2-VAV-03-DMP(1층 실2 VAV03 댐퍼개도), 1F-RM2-VAV-03-SAF(1층 실2 VAV03 급기풍량)
+
+[VAV-04] - Variable_Air_Volume_Box (1층 RM2 Variable_Air_Volume_Box)
+  hasLocation: 1F
+  feeds: 1F-RM2
+  hasPoint: 1F-RM2-VAV-04-DMP(1층 실2 VAV04 댐퍼개도), 1F-RM2-VAV-04-SADP(1층 실2 VAV04 급기차압), 1F-RM2-VAV-04-SAF(1층 실2 VAV04 급기풍량)
+
+[VAV-05] - Variable_Air_Volume_Box (1층 RM3 Variable_Air_Volume_Box)
+  hasLocation: 1F
+  feeds: 1F-RM3
+  hasPoint: 1F-RM3-VAV-05-DMP(1층 실3 VAV05 댐퍼개도), 1F-RM3-VAV-05-SADP(1층 실3 VAV05 급기차압), 1F-RM3-VAV-05-SAF(1층 실3 VAV05 급기풍량)
+
+[VAV-06] - Variable_Air_Volume_Box (1층 RM3 Variable_Air_Volume_Box)
+  hasLocation: 1F
+  feeds: 1F-RM1, 1F-RM3
+  hasPoint: 1F-RM3-VAV-06-DMP(1층 실3 VAV06 댐퍼개도), 1F-RM3-VAV-06-SADP(1층 실3 VAV06 급기차압), 1F-RM3-VAV-06-SAF(1층 실3 VAV06 급기풍량)
+
+[VAV-1F-RM1] - Variable_Air_Volume_Box (VAV-1F-RM1 Variable_Air_Volume_Box)
+  feeds: 1F-RM1, 1F-RM2
+
+[VAV-1F-RM2] - Variable_Air_Volume_Box (VAV-1F-RM2 Variable_Air_Volume_Box)
+  feeds: 1F-RM2, 1F-RM3
+
+[VAV-1F-RM3] - Variable_Air_Volume_Box (VAV-1F-RM3 Variable_Air_Volume_Box)
+  feeds: 1F-RM3
+
+=== isPartOf (구성 관계, hasPart의 역관계) ===
+[1F-RM1] isPartOf [1F]
+[1F-RM2] isPartOf [1F]
+[1F-RM3] isPartOf [1F]
+[AHU-01] isPartOf [AHU]
+[CH-01] isPartOf [CH]
+[CHWP-01] isPartOf [CHWP]
+[CHWP-02] isPartOf [CHWP]
+[CT-01] isPartOf [CT]
+[CWP-01] isPartOf [CWP]
+[CWP-02] isPartOf [CWP]
+[VAV-01] isPartOf [VAV]
+[VAV-02] isPartOf [VAV]
+[VAV-03] isPartOf [VAV]
+[VAV-04] isPartOf [VAV]
+[VAV-05] isPartOf [VAV]
+[VAV-06] isPartOf [VAV]

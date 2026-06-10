@@ -1,0 +1,20 @@
+=== HVAC 온톨로지 핵심 요약 (Brick Schema) ===
+
+[주요 장비]
+- AHU-01 (Air_Handling_Unit): 1층 공조기
+- CH-01 (Chiller): 냉동기
+- CHWP-01/02 (Chilled_Water_Pump): 냉수펌프
+- CWP-01/02 (Condenser_Water_Pump): 냉각수펌프
+- CT-01 (Cooling_Tower): 냉각탑
+- VAV-01~03 (Variable_Air_Volume_Box): 가변풍량박스(룸별 공급)
+
+[공급 흐름 (feeds)]
+CT-01 → CWP-01/02 → CH-01 → CHWP-01/02 → AHU-01 → VAV-01~03 → RM1/RM2/RM3
+
+[핵심 센서/포인트]
+- AHU-01: SAT(급기온도), SATSP(급기온도설정)
+- CH-01: COP(성능계수), PWR(전력)
+- CHWP-01: FLOW(유량), PWR(전력)
+- CWP-01: DP(차압), PWR(전력)
+- CT-01: FANFRQ(팬주파수), OTSP(출구온도설정)
+- VAV-01: DMP(댐퍼개도), SAF(급기풍량)
